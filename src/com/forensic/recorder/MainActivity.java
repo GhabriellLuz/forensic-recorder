@@ -646,13 +646,13 @@ public class MainActivity extends Activity {
                 "Analise este pacote ZIP do ForensicRecorder como perito em forense acústica, processamento de sinais e fusão de sensores.\n\n" +
                 "Conteúdo do ZIP (sessão " + dir.getName() + " · " + devStr + "):\n" +
                 "- " + audioFile + ": " + durStr + " s, " + srStr + " kHz, " + fmtStr + ", fonte " + srcStr + " (" + stStr + "; L=Mic Topo, R=Mic Base).\n" +
-                "- sensors.csv (" + evCnt + " eventos, sincronizados em t_rel_s via elapsedRealtimeNanos): ACCEL (~100 Hz), GYRO (~50-100 Hz), MAG (~50 Hz), ORIENT (Az/Pitch/Roll), LIGHT (lux), BATTERY, SCREEN (Proximidade: " + proxStr + ").\n" +
+                "- sensors.csv (" + evCnt + " eventos sincronizados em t_rel_s via elapsedRealtimeNanos): ACCEL (~100 Hz), GYRO (~50-100 Hz), MAG (~50 Hz), ORIENT (Az/Pitch/Roll), LIGHT (lux), BATTERY, SCREEN (Proximidade: " + proxStr + ").\n" +
                 "- meta.json: metadados do aparelho, microfones MEMS, fuso e SHA-256 do WAV original.\n\n" +
                 "Como trabalhar os dados:\n" +
                 "1. Decodifique o áudio (se FLAC) e valide o SHA-256 (cabeçalho WAV 44 bytes + PCM).\n" +
-                "2. Ouça o áudio diretamente (e gere clipes filtrados/amplificados/transpostos se necessário).\n" +
-                "3. Extraia o máximo cruzando áudio + sensores: espectrograma, ENF (50/60 Hz), ultrassom (18-24 kHz), TDOA/ILD estéreo, acústica, bioacústica/fala/máquinas, orientação 3D, anomalias magnéticas/inclinação geomagnética, luz e — se o celular estiver apoiado em um corpo — cardiografia (PCG + SCG/GCG), FC, HRV e respiração.\n" +
-                "4. Separe claramente o que foi MEDIDO do que foi INFERIDO e indique os limites.";
+                "2. Ouça o áudio diretamente (e gere clipes filtrados, amplificados ou transpostos se achar pistas sutis).\n" +
+                "3. Explore livremente áudio + sensores em conjunto (espectro completo até Nyquist, estéreo TDOA/ILD, padrões periódicos/mecânicos, orientação 3D, campo magnético, luz e linha do tempo sincronizada).\n" +
+                "4. Descubra o máximo possível sem assumir hipóteses prévias, separando claramente MEDIDO de INFERIDO e indicando os limites.";
 
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         if (cm != null) {
