@@ -652,7 +652,7 @@ public class MainActivity extends Activity {
                 "1. Decodifique o áudio (se FLAC) e valide o SHA-256 (cabeçalho WAV 44 bytes + PCM).\n" +
                 "2. Ouça o áudio diretamente (e gere clipes filtrados, amplificados ou transpostos se achar pistas sutis).\n" +
                 "3. Explore livremente áudio + sensores em conjunto (espectro completo até Nyquist, estéreo TDOA/ILD, padrões periódicos/mecânicos, orientação 3D, campo magnético, luz e linha do tempo sincronizada).\n" +
-                "4. Descubra o máximo possível sem assumir hipóteses prévias, separando claramente MEDIDO de INFERIDO e indicando os limites.";
+                "4. Descubra o máximo possível sem assumir hipóteses prévias.";
 
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         if (cm != null) {
